@@ -59,7 +59,6 @@ models:
     useModelName: "qwen3.5-2b"
     aliases:
       - "qwen-2b"
-      - "qwen3.5-2b"
     # ttl: 0 means do not auto-unload due to inactivity; llama-swap will still
     # stop this model when another model is requested.
     ttl: 0
@@ -87,7 +86,6 @@ models:
     useModelName: "qwen3.5-9b"
     aliases:
       - "qwen-9b"
-      - "qwen3.5-9b"
     # ttl: 0 means do not auto-unload due to inactivity; llama-swap will still
     # stop this model when another model is requested.
     ttl: 0
@@ -114,7 +112,6 @@ models:
     useModelName: "qwen3.6-27b"
     aliases:
       - "qwen-27b"
-      - "qwen3.6-27b"
     ttl: 0
 
   qwen3.6-27b-thinking:
@@ -136,7 +133,6 @@ models:
     useModelName: "qwen3.6-27b-thinking"
     aliases:
       - "qwen-27b-thinking"
-      - "qwen3.6-27b-thinking"
     ttl: 0
 
   qwen3.6-27b-coding:
@@ -158,7 +154,6 @@ models:
     useModelName: "qwen3.6-27b-coding"
     aliases:
       - "qwen-27b-coding"
-      - "qwen3.6-27b-coding"
     ttl: 0
 
   qwen3.6-35b-a3b-thinking-general:
@@ -179,7 +174,7 @@ models:
       -ngl all
     useModelName: "qwen3.6-35b-a3b-thinking-general"
     aliases:
-      - "qwen3.6-35b-a3b-thinking-general"
+      - "qwen-35b-a3b-thinking-general"
     ttl: 0
 
   qwen3.6-35b-a3b-thinking-coding:
@@ -200,7 +195,7 @@ models:
       -ngl all
     useModelName: "qwen3.6-35b-a3b-thinking-coding"
     aliases:
-      - "qwen3.6-35b-a3b-thinking-coding"
+      - "qwen-35b-a3b-thinking-coding"
     ttl: 0
 
   qwen3.6-35b-a3b-instruct-general:
@@ -221,7 +216,7 @@ models:
       -ngl all
     useModelName: "qwen3.6-35b-a3b-instruct-general"
     aliases:
-      - "qwen3.6-35b-a3b-instruct-general"
+      - "qwen-35b-a3b-instruct-general"
     ttl: 0
 
   qwen3.6-35b-a3b-instruct-reasoning:
@@ -242,31 +237,7 @@ models:
       -ngl all
     useModelName: "qwen3.6-35b-a3b-instruct-reasoning"
     aliases:
-      - "qwen3.6-35b-a3b-instruct-reasoning"
-    ttl: 0
-
-  qwen3.6-35b-splash:
-    cmd: >
-      /opt/homebrew/bin/splash-m1 serve
-      --port ${PORT}
-      --model incoai/Qwen3.6-35B-A3B-Splash
-      --max-context 128k
-      --default-reasoning-effort medium
-    useModelName: "incoai/Qwen3.6-35B-A3B-Splash"
-    aliases:
-      - "qwen3.6-35b-splash"
-    ttl: 0
-
-  qwen3.8-27b-splash:
-    cmd: >
-      /opt/homebrew/bin/splash-m1 serve
-      --port ${PORT}
-      --model incoai/Qwen3.8-27B-Splash
-      --max-context 128k
-      --default-reasoning-effort medium
-    useModelName: "incoai/Qwen3.8-27B-Splash"
-    aliases:
-      - "qwen3.8-27b-splash"
+      - "qwen-35b-a3b-instruct-reasoning"
     ttl: 0
 
   gemma4-12b:
@@ -287,7 +258,6 @@ models:
     useModelName: "gemma4-12b"
     aliases:
       - "gemma-4-12b"
-      - "gemma4-12b"
     ttl: 0
 
   gemma4-e4b:
@@ -307,7 +277,6 @@ models:
     useModelName: "gemma4-e4b"
     aliases:
       - "gemma-4-e4b"
-      - "gemma4-e4b"
     ttl: 0
 
   gemma4-26B-A4B:
@@ -327,7 +296,6 @@ models:
     useModelName: "gemma4-26B-A4B"
     aliases:
       - "gemma-4-26b-a4b"
-      - "gemma4-26b-a4b"
     ttl: 0
 
   gemma4-31b:
@@ -348,7 +316,6 @@ models:
     useModelName: "gemma4-31b"
     aliases:
       - "gemma-4-31b"
-      - "gemma4-31b"
     ttl: 0
 
   gpt-oss-20b:
@@ -364,7 +331,6 @@ models:
     useModelName: "gpt-oss-20b"
     aliases:
       - "gpt-20b"
-      - "gpt-oss-20b"
     ttl: 0
 
   qwen3.8-27b-thinking:
@@ -386,7 +352,7 @@ models:
       --chat-template-kwargs '{"reasoning_effort":"medium"}'
     useModelName: "qwen3.8-27b-thinking"
     aliases:
-      - "qwen3.8-27b-thinking"
+      - "qwen38-27b-thinking"
     ttl: 0
 
   qwen3.8-27b-instruct:
@@ -407,7 +373,7 @@ models:
       -ngl all
     useModelName: "qwen3.8-27b-instruct"
     aliases:
-      - "qwen3.8-27b-instruct"
+      - "qwen38-27b-instruct"
     ttl: 0
 
   muse-glimmer-30b:
@@ -425,7 +391,7 @@ models:
       -ngl all
     useModelName: "muse-glimmer-30b"
     aliases:
-      - "muse-glimmer-30b"
+      - "muse-30b"
     ttl: 0
 
 # Groups: control swapping behavior for sets of models
@@ -459,8 +425,6 @@ groups:
       - "muse-glimmer-30b"
       - "qwen3.8-27b-thinking"
       - "qwen3.8-27b-instruct"
-      - "qwen3.6-35b-splash"
-      - "qwen3.8-27b-splash"
 # API key required on all proxy endpoints. The same key is sent by
 # opencode.jsonc and pi-docker-models.json.
 apiKeys:
