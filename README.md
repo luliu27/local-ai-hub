@@ -1,14 +1,14 @@
 # Local AI Hub
 
-Local model management via llama-swap with opencode integration, Docker sandbox, and custom skills.
+Local model management via llama-swap with a Docker sandbox and custom skills.
 
 ## Project Structure
 
 ```
-├── configs/            # llama-swap & opencode configuration
+├── configs/            # llama-swap & pi-docker configuration
 │   ├── llama-swap-config.yaml
-│   ├── opencode.jsonc
-│   └── pi-docker-models.json
+│   ├── pi-docker-models.json
+│   └── pi-blackhole-config.json
 ├── skills/             # Custom pi-coding-agent skills
 │   └── web-to-epub/
 ├── build-docker.sh       # Build script for all pi-sandbox images (base|coding|learn)
@@ -41,8 +41,7 @@ Local model management via llama-swap with opencode integration, Docker sandbox,
 | File | Purpose |
 |------|---------|
 | `configs/llama-swap-config.yaml` | Model definitions, groups, macros, and llama-server launch commands |
-| `configs/opencode.jsonc` | Opencode provider config pointing to the proxy at `127.0.0.1:1235/v1`, lists available models for opencode |
-| `configs/pi-docker-models.json` | Docker sandbox model provider config (default model selection) |
+| `configs/pi-docker-models.json` | Docker sandbox model provider config pointing to the proxy at `127.0.0.1:1235/v1` (default model selection) |
 | `configs/pi-blackhole-config.json` | Blackhole compaction engine settings — token budgets, observation/reflection pools, dropper thresholds, and compaction strategy |
 
 **Global macros:**
@@ -59,29 +58,22 @@ Local model management via llama-swap with opencode integration, Docker sandbox,
 
 **Models configured:**
 
-| Model | Hugging Face | Group | Reasoning |
-|-------|-------------|-------|-----------|
-| qwen3.5-2b | unsloth/Qwen3.5-2B-GGUF:BF16 | always-on | off |
-| qwen3.5-9b | unsloth/Qwen3.5-9B-GGUF:Q5_K_M | large-models | off |
-| qwen3.6-27b | unsloth/Qwen3.6-27B-GGUF:UD-Q6_K_XL | large-models | off |
-| qwen3.6-27b-thinking | unsloth/Qwen3.6-27B-GGUF:UD-Q6_K_XL | large-models | on |
-| qwen3.6-27b-coding | unsloth/Qwen3.6-27B-GGUF:UD-Q6_K_XL | large-models | on |
-| qwen3.6-35b-a3b-thinking-general | unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q6_K_XL | large-models | on |
-| qwen3.6-35b-a3b-thinking-coding | unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q5_K_XL | large-models | on |
-| qwen3.6-35b-a3b-instruct-general | unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q5_K_XL | large-models | off |
-| qwen3.6-35b-a3b-instruct-reasoning | unsloth/Qwen3.6-35B-A3B-GGUF:UD-Q5_K_XL | large-models | off |
-| gemma4-12b | unsloth/gemma-4-12b-it-GGUF:UD-Q4_K_XL | large-models | off |
-| gemma4-e4b | unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL | large-models | off |
-| gemma4-26B-A4B | unsloth/gemma-4-26B-A4B-it-GGUF:UD-Q4_K_XL | large-models | on |
-| gemma4-31b | unsloth/gemma-4-31B-it-qat-GGUF:UD-Q4_K_XL | large-models | off |
-| gpt-oss-20b | unsloth/gpt-oss-20b-GGUF:F16 | large-models | — |
-| qwen3.8-27b-thinking | unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL | large-models | on |
-| qwen3.8-27b-instruct | unsloth/Qwen3.8-27B-GGUF:UD-Q4_K_XL | large-models | off |
-| muse-glimmer-30b | unsloth/Muse-Glimmer-30B-GGUF:UD-Q4_K_XL | large-models | — |
+Models are served by `llama-server` or, where noted, by `splash-m1` (an M1-optimized fork; `--reasoning-effort` replaces the reasoning flags).
+
+| Model | Hugging Face | Launcher | Group | Reasoning |
+|-------|-------------|----------|-------|-----------|
+| qwen3.5-2b | unsloth/Qwen3.5-2B-GGUF:BF16 | llama-server | always-on | off |
+| gemma4-e4b | unsloth/gemma-4-E4B-it-GGUF:UD-Q4_K_XL | llama-server | large-models | off |
+| gpt-oss-20b | unsloth/gpt-oss-20b-GGUF:F16 | llama-server | large-models | — |
+| qwen4-35b-a3b-instruct | unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M | splash-m1 | large-models | off |
+| qwen4-35b-a3b-reasoning | unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M | splash-m1 | large-models | medium |
+| qwen3.8-flash-next-instruct | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0 | splash-m1 | large-models | off |
+
+Note: `qwen3.8-flash-next-instruct` is 66 GB of weights and needs a 64 GB Mac; its first load may take several minutes (hence `maxUpstreamStartTime: 300`).
 
 **Groups:**
 - **always-on** — qwen3.5-2b (`persistent: true`, never swapped out, not exclusive)
-- **large-models** — All other models (`swap: true`, `exclusive: true`, only one runs at a time; the always-on model stays resident). Includes 18 models across Qwen 3.5/3.6/3.8, Gemma 4, GPT OSS, and Muse Glimmer families.
+- **large-models** — All other models (`swap: true`, `exclusive: true`, only one runs at a time; the always-on model stays resident). Includes 5 models across Qwen 3.5/4, Gemma 4, and GPT OSS.
 
 ## Pi Sandbox Container
 
@@ -116,7 +108,7 @@ A self-contained [pi-coding-agent](https://github.com/earendil-works/pi-coding-a
 ```jsonc
 {
   "defaultProvider": "llamaswap",
-  "defaultModel": "qwen3.6-35b-a3b-instruct-general",
+  "defaultModel": "qwen4-35b-a3b-instruct",
   "defaultThinkingLevel": "medium",
   "packages": ["npm:pi-venice", "npm:pi-web-access", "npm:pi-blackhole"],
   "theme": "dark"
