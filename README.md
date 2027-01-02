@@ -68,12 +68,13 @@ Models are served by `llama-server` or, where noted, by `splash-m1` (an M1-optim
 | qwen4-35b-a3b-instruct | unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M | splash-m1 | large-models | off |
 | qwen4-35b-a3b-reasoning | unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M | splash-m1 | large-models | medium |
 | qwen3.8-flash-next-instruct | ISTA-DASLab/Qwen3.8-Flash-Next-GSQ-RCO-GGUF:Q2_0 | splash-m1 | large-models | off |
+| muse-glimmer-1.5-30b | meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K | splash-m1 | large-models | off |
 
 Note: `qwen3.8-flash-next-instruct` is 66 GB of weights and needs a 64 GB Mac; its first load may take several minutes (hence `maxUpstreamStartTime: 300`).
 
 **Groups:**
 - **always-on** — qwen3.5-2b (`persistent: true`, never swapped out, not exclusive)
-- **large-models** — All other models (`swap: true`, `exclusive: true`, only one runs at a time; the always-on model stays resident). Includes 5 models across Qwen 3.5/4, Gemma 4, and GPT OSS.
+- **large-models** — All other models (`swap: true`, `exclusive: true`, only one runs at a time; the always-on model stays resident). Includes 6 models across Qwen 3.5/4, Gemma 4, GPT OSS, and Muse Glimmer 1.5.
 
 ## Pi Sandbox Container
 

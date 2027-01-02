@@ -148,6 +148,20 @@ models:
       - "qwen3.8-flash"
     ttl: 0
 
+  muse-glimmer-1.5-30b:
+    cmd: >
+      ${splash_m1_bin} serve --port ${PORT} --host 127.0.0.1
+      --model meta-models/Muse-Glimmer-1.5-30B-GGUF:INT4-Q4_K
+      --served-model-name muse-glimmer-1.5-30b
+      --announce-served-name
+      --max-context ${default_ctx}
+      --reasoning-effort none
+    useModelName: "muse-glimmer-1.5-30b"
+    aliases:
+      - "muse-glimmer-30b"
+      - "muse-30b"
+    ttl: 0
+
 # Groups: control swapping behavior for sets of models
 groups:
   # Small always-on model that won't be unloaded when other models run
@@ -168,6 +182,7 @@ groups:
       - "qwen4-35b-a3b-instruct"
       - "qwen4-35b-a3b-reasoning"
       - "qwen3.8-flash-next-instruct"
+      - "muse-glimmer-1.5-30b"
 # API key required on all proxy endpoints. The same key is sent by
 # pi-docker-models.json.
 apiKeys:
